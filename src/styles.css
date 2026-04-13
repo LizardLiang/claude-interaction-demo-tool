@@ -4,57 +4,101 @@
 
 @layer base {
   :root {
-    --radius: 0.5rem;
+    --radius: 1rem;
   }
 
   * {
     @apply border-border;
   }
+  html {
+    @apply bg-slate-950;
+  }
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-slate-950 text-slate-100 antialiased;
+    font-feature-settings: 'ss01' 1, 'cv01' 1;
+  }
+
+  #app {
+    @apply min-h-screen;
+  }
+
+  input,
+  select,
+  button {
+    @apply outline-none;
   }
 }
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 disabled:pointer-events-none h-9 px-3;
+    @apply inline-flex h-10 items-center justify-center rounded-full border border-white/10 px-4 text-sm font-medium transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 disabled:pointer-events-none disabled:opacity-50;
   }
   .btn-primary {
-    @apply bg-foreground text-white hover:bg-black/90;
+    @apply bg-sky-400 text-slate-950 shadow-[0_10px_30px_rgba(56,189,248,0.35)] hover:bg-sky-300;
   }
   .btn-secondary {
-    @apply bg-secondary text-foreground hover:bg-secondary/80;
+    @apply bg-white/10 text-slate-100 backdrop-blur hover:bg-white/20;
   }
   .card {
-    @apply rounded-lg bg-card text-card-foreground shadow flex flex-col;
+    @apply flex flex-col overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.06] text-slate-100 shadow-[0_24px_80px_rgba(15,23,42,0.45)] backdrop-blur-xl;
   }
   .card-header {
-    @apply p-4 flex items-center justify-between;
+    @apply flex items-start justify-between gap-4 border-b border-white/10 px-5 py-4;
   }
   .card-content {
-    @apply p-4 flex-1 overflow-auto;
+    @apply flex-1 overflow-auto px-5 py-4;
   }
   .badge {
-    @apply inline-flex items-center rounded-full bg-muted px-2 py-0.5 text-xs font-semibold transition-colors;
+    @apply inline-flex items-center rounded-full border border-white/10 bg-white/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-300;
+  }
+  .panel-kicker {
+    @apply text-[11px] font-semibold uppercase tracking-[0.24em] text-sky-300;
+  }
+  .panel-title {
+    @apply text-base font-semibold tracking-tight text-white;
+  }
+  .panel-subtitle {
+    @apply text-xs leading-5 text-slate-400;
+  }
+  .field {
+    @apply h-11 w-full rounded-2xl border border-white/10 bg-slate-950 px-4 text-sm text-slate-100 placeholder:text-slate-500 focus:border-sky-400 focus:ring-2 focus:ring-sky-400;
+  }
+  .icon-btn {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/10 text-sm text-slate-200 transition hover:bg-white/20 disabled:pointer-events-none disabled:opacity-50;
+  }
+  .session-item {
+    @apply rounded-[1.25rem] border border-white/10 bg-white/[0.04] p-4 transition duration-200;
+  }
+  .session-item-active {
+    @apply border-sky-300 bg-sky-950 shadow-[0_0_0_1px_rgba(125,211,252,0.15)] shadow-sky-400/10;
+  }
+  .soft-divider {
+    @apply border-t border-white/10;
+  }
+  .stat-tile {
+    @apply rounded-[1.25rem] border border-white/10 bg-slate-950/40 p-4 backdrop-blur;
+  }
+  .range {
+    accent-color: rgb(56 189 248);
   }
   .lifeline-bg {
     background-image:
       linear-gradient(to right,
         transparent calc(16.67% - 0.5px),
-        hsl(214.3 31.8% 91.4%) calc(16.67% - 0.5px),
-        hsl(214.3 31.8% 91.4%) calc(16.67% + 0.5px),
+        rgba(148, 163, 184, 0.18) calc(16.67% - 0.5px),
+        rgba(148, 163, 184, 0.18) calc(16.67% + 0.5px),
         transparent calc(16.67% + 0.5px)
       ),
       linear-gradient(to right,
         transparent calc(50% - 0.5px),
-        hsl(214.3 31.8% 91.4%) calc(50% - 0.5px),
-        hsl(214.3 31.8% 91.4%) calc(50% + 0.5px),
+        rgba(148, 163, 184, 0.18) calc(50% - 0.5px),
+        rgba(148, 163, 184, 0.18) calc(50% + 0.5px),
         transparent calc(50% + 0.5px)
       ),
       linear-gradient(to right,
         transparent calc(83.33% - 0.5px),
-        hsl(214.3 31.8% 91.4%) calc(83.33% - 0.5px),
-        hsl(214.3 31.8% 91.4%) calc(83.33% + 0.5px),
+        rgba(148, 163, 184, 0.18) calc(83.33% - 0.5px),
+        rgba(148, 163, 184, 0.18) calc(83.33% + 0.5px),
         transparent calc(83.33% + 0.5px)
       );
     background-repeat: no-repeat;

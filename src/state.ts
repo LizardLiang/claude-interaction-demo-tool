@@ -35,6 +35,12 @@ const state = reactive({
   sessionDir: '' as string,
   isLoadingSessions: false,
   isLoadingSession: false,
+  scrollSync: {
+    source: '' as '' | 'sequential' | 'chat',
+    anchorEventId: '',
+    viewportOffset: 0.3,
+    nonce: 0,
+  },
 })
 
 export const store = {
@@ -73,6 +79,10 @@ export async function loadSession(id: string, dir?: string) {
     state.selectedId = id
     state.index = 0
     state.playing = false
+    state.scrollSync.source = ''
+    state.scrollSync.anchorEventId = ''
+    state.scrollSync.viewportOffset = 0.3
+    state.scrollSync.nonce += 1
   } finally {
     state.isLoadingSession = false
   }
@@ -88,6 +98,10 @@ export function loadEmbeddedSample() {
     state.selectedId = s.id
     state.index = 0
     state.playing = false
+    state.scrollSync.source = ''
+    state.scrollSync.anchorEventId = ''
+    state.scrollSync.viewportOffset = 0.3
+    state.scrollSync.nonce += 1
   }).finally(() => {
     state.isLoadingSession = false
   })
