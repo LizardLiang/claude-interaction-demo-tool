@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 disabled:pointer-events-none h-9 px-3;
+  }
+  .btn-primary {
+    @apply bg-foreground text-white hover:bg-black/90;
+  }
+  .btn-secondary {
+    @apply bg-secondary text-foreground hover:bg-secondary/80;
+  }
+  .card {
+    @apply rounded-lg bg-card text-card-foreground shadow flex flex-col;
+  }
+  .card-header {
+    @apply p-4 flex items-center justify-between;
+  }
+  .card-content {
+    @apply p-4 flex-1 overflow-auto;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full bg-muted px-2 py-0.5 text-xs font-semibold transition-colors;
+  }
+  .lifeline-bg {
+    background-image:
+      linear-gradient(to right,
+        transparent calc(16.67% - 0.5px),
+        hsl(214.3 31.8% 91.4%) calc(16.67% - 0.5px),
+        hsl(214.3 31.8% 91.4%) calc(16.67% + 0.5px),
+        transparent calc(16.67% + 0.5px)
+      ),
+      linear-gradient(to right,
+        transparent calc(50% - 0.5px),
+        hsl(214.3 31.8% 91.4%) calc(50% - 0.5px),
+        hsl(214.3 31.8% 91.4%) calc(50% + 0.5px),
+        transparent calc(50% + 0.5px)
+      ),
+      linear-gradient(to right,
+        transparent calc(83.33% - 0.5px),
+        hsl(214.3 31.8% 91.4%) calc(83.33% - 0.5px),
+        hsl(214.3 31.8% 91.4%) calc(83.33% + 0.5px),
+        transparent calc(83.33% + 0.5px)
+      );
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+  }
+}
