@@ -170,15 +170,16 @@ function extractTranscriptEvents(entries, createdAt) {
           const toolText = summarizeText(
             typeof part.content === 'string' ? part.content : safeJson(part.content)
           )
+          const toolName = toolUseNames.get(part.tool_use_id) || 'tool_result'
           pushEvent(events, {
             id: `${baseId}:tool_result:${partIndex}`,
             role: 'tool',
             text: toolText,
             timestamp,
-            toolName: toolUseNames.get(part.tool_use_id) || 'tool_result',
+            toolName,
             kind: 'tool_result',
             sourceRole: 'tool',
-            targetRole: 'agent',
+            targetRole: toolName === 'Skill' ? 'user' : 'agent',
           })
         }
       }
@@ -186,15 +187,16 @@ function extractTranscriptEvents(entries, createdAt) {
     }
 
     if (record?.type === 'tool_result') {
+      const toolName = record.tool_name || 'tool_result'
       pushEvent(events, {
         id: `${baseId}:tool_result`,
         role: 'tool',
         text: summarizeText(safeJson(record.tool_output || record.content || '')),
         timestamp,
-        toolName: record.tool_name || 'tool_result',
+        toolName,
         kind: 'tool_result',
         sourceRole: 'tool',
-        targetRole: 'agent',
+        targetRole: toolName === 'Skill' ? 'user' : 'agent',
       })
     }
   }
